@@ -6,6 +6,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Kirby 6 is supported next to Kirby 4 and 5. The plugin's code needed no
+  change; the test suite now runs against all three.
+
 ### Security
 
 - Secrets shorter than 32 characters and the README placeholder
