@@ -15,9 +15,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-versions: ['8.1', '8.2', '8.3', '8.4']
+        include:
+          - { php: '8.1', kirby: '^4.0' }
+          - { php: '8.2', kirby: '^5.0' }
+          - { php: '8.3', kirby: '^5.0' }
+          - { php: '8.3', kirby: '^6.0' }
+          - { php: '8.4', kirby: '^6.0' }
+          - { php: '8.5', kirby: '^6.0' }
 
-    name: PHP ${{ matrix.php-versions }}
+    name: PHP ${{ matrix.php }}, Kirby ${{ matrix.kirby }}
 
     steps:
       - uses: actions/checkout@v4
@@ -25,14 +31,14 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: ${{ matrix.php-versions }}
+          php-version: ${{ matrix.php }}
           coverage: none
 
       - name: Validate composer.json
         run: composer validate --strict
 
       - name: Install dependencies
-        run: composer install --prefer-dist --no-progress
+        run: composer update --prefer-dist --no-progress --with "getkirby/cms:${{ matrix.kirby }}"
 
       - name: Run test suite
         run: vendor/bin/phpunit

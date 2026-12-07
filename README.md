@@ -1,6 +1,6 @@
 # Kirby ALTCHA
 
-[![Tests](https://github.com/wdebusschere/kirby-altcha/actions/workflows/php.yml/badge.svg)](https://github.com/wdebusschere/kirby-altcha/actions/workflows/php.yml) ![Kirby 4/5](https://img.shields.io/badge/Kirby-4%20%7C%205-green.svg) ![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)
+[![Tests](https://github.com/wdebusschere/kirby-altcha/actions/workflows/php.yml/badge.svg)](https://github.com/wdebusschere/kirby-altcha/actions/workflows/php.yml) ![Kirby 4/5/6](https://img.shields.io/badge/Kirby-4%20%7C%205%20%7C%206-green.svg) ![License MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 
 [ALTCHA](https://altcha.org) spam protection for [Kirby](https://getkirby.com) forms. ALTCHA is a proof-of-work captcha: the visitor's browser does a second of computing instead of the visitor solving a puzzle. It sets no cookies, tracks nobody and talks to no third party, so it needs no cookie banner and no consent gating.
 
@@ -11,6 +11,11 @@
 - **Strict CSP** — no inline code, no `blob:` workers; scripts carry the nonce of [akibeo/kirby-csp](https://github.com/wdebusschere/kirby-csp) automatically.
 - **Multi-language** — the widget follows the current Kirby language (60+ translations included).
 - **No dependencies** — plain PHP (`hash`, optionally `sodium`), tested against the official ALTCHA PHP library.
+
+## Requirements
+
+Kirby 4, 5 or 6, on the PHP version that Kirby release needs (8.1 or newer
+for Kirby 4, 8.3 or newer for Kirby 6).
 
 ## Installation
 
